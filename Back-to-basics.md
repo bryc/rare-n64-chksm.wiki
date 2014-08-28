@@ -1,6 +1,7 @@
 The checksum of one byte `0xFD` is `0x19B99735`.
 The simple JS code below calculates this checksum without a loop, and with only bare requirements.
 
+```c
     /*
     value   += byteArray[i] << (sd & 0xF);
     value2   = (value >>> 1 | carry << 31) ^ (value & 0xFFFFF) << 12;
@@ -33,3 +34,4 @@ The simple JS code below calculates this checksum without a loop, and with only 
     
     // Display result
     console.log( (CHECKSUM >>> 0).toString(16).toUpperCase()  );
+```
