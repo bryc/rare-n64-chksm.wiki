@@ -13,7 +13,8 @@ Load byte unsigned
     8025C188:    ADDU       T6, T6, T4        
     8025C18C:    SW         T6, 0x0048 (SP)   
     8025C190:    SW         T7, 0x004C (SP)   
-    8025C194:    JAL        0x8025C29C        
+    8025C194:    JAL        0x8025C29C     
+    8025C198:    OR         A0, S2, R0   
 ```
 The Algorithm (Bit shifting, XOR etc)
 ```asm
@@ -32,12 +33,14 @@ The Algorithm (Bit shifting, XOR etc)
     8025C2CC:    DSLL32     V0, A3, 0x0       
     8025C2D0:    SD         A3, 0x0000 (A0)   
     8025C2D4:    JR         RA                   ; Jump value: 8025C19C
+    8025C2D8:    DSRA32     V0, V0, 0x0
 ```
 Jumps back to increase counters, then continue loop
 ```asm
     8025C19C:    ADDIU      S0, S0, 0x0001      ; 1
     8025C1A0:    ADDIU      S1, S1, 0x0007      
     8025C1A4:    BNE        S0, S5, 0x8025C164  
+    8025C1A8:    XOR        S3, S3, V0
 ```
 
 # Second Loop
@@ -57,6 +60,7 @@ Load byte unsigned
     8025C1EC:    SW         T4, 0x0048 (SP)
     8025C1F0:    SW         T5, 0x004C (SP)
     8025C1F4:    JAL        0x8025C29C
+    8025C1F8:    OR         A0, S2, R0
 ```
 _Same algorithm as before_
 ```asm
@@ -75,10 +79,12 @@ _Same algorithm as before_
     8025C2CC:    DSLL32     V0, A3, 0x0
     8025C2D0:    SD         A3, 0x0000 (A0)
     8025C2D4:    JR         RA                   ; Jump value is different now; 8025C1FC
+    8025C2D8:    DSRA32     V0, V0, 0x0
 ```
 In the second loop, one counter decreases by 1, the other increases by 3
 ```asm
     8025C1FC:    ADDIU      S0, S0, 0xFFFF     ; -1
     8025C200:    ADDIU      S1, S1, 0x0003
     8025C204:    BNE        S0, S5, 0x8025C1C4
+    8025C208:    XOR        S4, S4, V0
 ```
