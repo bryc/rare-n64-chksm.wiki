@@ -31,11 +31,10 @@ The Algorithm (Bit shifting, XOR etc)
     8025C2C8:    XOR        A3, A3, A2        
     8025C2CC:    DSLL32     V0, A3, 0x0       
     8025C2D0:    SD         A3, 0x0000 (A0)   
-    8025C2D4:    JR         RA                   ; Jump value: 8025C198
+    8025C2D4:    JR         RA                   ; Jump value: 8025C19C
 ```
 Jumps back to increase counters, then continue loop
 ```asm
-    8025C198:    OR         A0, S2, R0          
     8025C19C:    ADDIU      S0, S0, 0x0001      ; 1
     8025C1A0:    ADDIU      S1, S1, 0x0007      
     8025C1A4:    BNE        S0, S5, 0x8025C164  
@@ -75,11 +74,10 @@ _Same algorithm as before_
     8025C2C8:    XOR        A3, A3, A2
     8025C2CC:    DSLL32     V0, A3, 0x0
     8025C2D0:    SD         A3, 0x0000 (A0)
-    8025C2D4:    JR         RA                   ; Jump value is different now; 8025C1F8
+    8025C2D4:    JR         RA                   ; Jump value is different now; 8025C1FC
 ```
 In the second loop, one counter decreases by 1, the other increases by 3
 ```asm
-    8025C1F8:    OR         A0, S2, R0
     8025C1FC:    ADDIU      S0, S0, 0xFFFF     ; -1
     8025C200:    ADDIU      S1, S1, 0x0003
     8025C204:    BNE        S0, S5, 0x8025C1C4
