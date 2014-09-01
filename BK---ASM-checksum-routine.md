@@ -1,3 +1,6 @@
+Others
+`8025C20C`, `8025C1B0`
+
 # First Loop (Banjo Kazooie)
 Load byte unsigned
 ```nasm
