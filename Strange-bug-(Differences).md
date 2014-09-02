@@ -1,3 +1,5 @@
+**Edit:** I was able to run these algorithms in parallel against random data, searching for mismatches. Fed the data into the actual game and determined that **Version #1** is correct. The `AND` should occur after the addition.
+
 **Assume the data:**
 ```c
     unsigned long long value = 0x13108B3C1;
@@ -128,7 +130,7 @@ unsigned char data[] = {
 
 int algo(void)
 {
-    value    = (value & 0x1FFFFFFFF) + (data[bp] << (sd & 0x0F));
+    value    = (value) + (data[bp] << (sd & 0x0F)) & 0x1FFFFFFFF;
     //value   &= 0x1FFFFFFFF;
     value2   = (value >> 1 | value << 32) ^ (value << 44) >> 32;
     carry    = value & 0x01;
