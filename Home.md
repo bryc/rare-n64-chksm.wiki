@@ -1,1 +1,1 @@
-Welcome to the bk-eep-chksm wiki!
+Just a collection of notes and whatnot
