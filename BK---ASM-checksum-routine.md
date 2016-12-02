@@ -1,3 +1,24 @@
+# Register definitions (during checksum calc):
+```
+V1: Usually contains the checksum to compare to.
+SP: TODO
+S0: Address to load byte from (e.g. `80283400`: First byte of Global data)
+S5: Final address (Continue loop if S0 < S5). (S5 - 1) is the last byte to be used.
+T8: Loaded Byte value
+
+
+
+Other shit:
+8033C050: XOR T8, T6, T7
+8033C054: BEQ V1, T8, 0x8033C068 ; (V1 == T8) basically checking if the calculated checksum equals the stored one!
+
+ 
+
+```
+
+
+
+
 Others
 `8025C20C`, `8025C1B0`
 
@@ -40,7 +61,7 @@ The Algorithm (Bit shifting, XOR etc)
 ```
 Jumps back to increase counters, then continue loop
 ```asm
-    8025C19C:    ADDIU      S0, S0, 0x0001      ; 1
+    8025C19C:    ADDIU      S0, S0, 0x0001      ; Increase byte address by +1
     8025C1A0:    ADDIU      S1, S1, 0x0007      
     8025C1A4:    BNE        S0, S5, 0x8025C164  
     8025C1A8:    XOR        S3, S3, V0
