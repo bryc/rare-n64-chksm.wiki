@@ -14,8 +14,8 @@
     8025C188:    ADDU       T6, T6, T4        ; T6 = T6 + T4;
     8025C18C:    SW         T6, 0x0048 (SP)   ; mem_DWORD = (T6 << 32) + T7;
     8025C190:    SW         T7, 0x004C (SP)   ; mem_DWORD = (T6 << 32) + T7;
-    8025C194:    JAL        0x8025C29C        ;
-    8025C198:    OR         A0, S2, R0        ; !!!!!!!!!!!!!! is this not used? check it :) !!!!!!!!!!!
+    8025C194:    JAL        0x8025C29C        ; Jump and set RA = 0x8025C19C (next instruction after OR)
+    8025C198:    OR         A0, S2, R0        ; A0 = S2 | R0
 ```
 `8025C29C:` Meat of the algorithm (Bit shifting, XOR etc)
 ```asm
@@ -33,18 +33,18 @@
     8025C2C8:    XOR        A3, A3, A2        ; A3 = A3 ^ A2;
     8025C2CC:    DSLL32     V0, A3, 0x0       ; V0 = A3 << (0x00 + 32);
     8025C2D0:    SD         A3, 0x0000 (A0)   ; mem_DWORD = A3;
-    8025C2D4:    JR         RA                ; !!!!!!!!!!!! Jump value: 8025C19C (check this?) !!!!!!!!!!!!!!!
+    8025C2D4:    JR         RA                ; (Jump to RA 0x8025C19C)
     8025C2D8:    DSRA32     V0, V0, 0x0       ; V0 = V0 >> (0x00 + 32);
 ```
 `8025C19C:` Jump back to increase counters, then loop until `S0 == S5`. (First)
 ```asm
     8025C19C:    ADDIU      S0, S0, 0x0001      ; (S0 = S0 + 0x0001) or (i++)
     8025C1A0:    ADDIU      S1, S1, 0x0007      ; S1 = S1 + 0x0007;
-    8025C1A4:    BNE        S0, S5, 0x8025C164  ; Condition to end if NOT: (S0 < S5) or (i < sizeof(bytes))
+    8025C1A4:    BNE        S0, S5, 0x8025C164  ; Loop until S0 == S5. OR: for as long as (S0 < S5) / (i < sizeof(bytes))
     8025C1A8:    XOR        S3, S3, V0          ; S3 = S3 ^ V0;
 ```
 ## Between First and Second Loop
-TODO: Include additional code here that occurs after BNE... e.g, how is S0 and S5 updated for the second loop?
+TODO: Include additional code here that occurs after BNE... e.g, how is S0 and S5 updated for the second loop? How about the RA (return address)?
 ```asm
     00000000:    NULL
 ```
@@ -63,8 +63,8 @@ TODO: Include additional code here that occurs after BNE... e.g, how is S0 and S
     8025C1E8:    ADDU       T4, T4, T2        ; T4 = T4 + T2;
     8025C1EC:    SW         T4, 0x0048 (SP)   ; mem_DWORD = (T4 << 32) + T5;
     8025C1F0:    SW         T5, 0x004C (SP)   ; mem_DWORD = (T4 << 32) + T5;
-    8025C1F4:    JAL        0x8025C29C        ; !!!!!!!!!!!! Jump value: 8025C29C (check this?) !!!!!!!!!!!!!!!
-    8025C1F8:    OR         A0, S2, R0        ; !!!!!!!!!!!!!! is this not used? check it :) !!!!!!!!!!!
+    8025C1F4:    JAL        0x8025C29C        ; Jump and set RA = 0x8025C1FC (next instruction after OR) 
+    8025C1F8:    OR         A0, S2, R0        ; A0 = S2 | R0
 ```
 `8025C29C:` _Same algorithm as before_
 ```asm
@@ -82,14 +82,14 @@ TODO: Include additional code here that occurs after BNE... e.g, how is S0 and S
     8025C2C8:    XOR        A3, A3, A2        ; A3 = A3 ^ A2;
     8025C2CC:    DSLL32     V0, A3, 0x0       ; V0 = A3 << (0x00 + 32);
     8025C2D0:    SD         A3, 0x0000 (A0)   ; mem_DWORD = A3;
-    8025C2D4:    JR         RA                ; !!!!! check this !!!! Jump value is different now; 8025C1FC
+    8025C2D4:    JR         RA                ; (Jump to RA 0x8025C1FC)
     8025C2D8:    DSRA32     V0, V0, 0x0       ; V0 = V0 >> (0x00 + 32);
 ```
 `8025C1FC:` Jump back to increase/decrease counters, then loop until `S0 == S5`. (Second)
 ```asm
     8025C1FC:    ADDIU      S0, S0, 0xFFFF      ; (S0 = S0 + 0xFFFF) or (i--)
     8025C200:    ADDIU      S1, S1, 0x0003      ; S1 = S1 + 0x0003;
-    8025C204:    BNE        S0, S5, 0x8025C1C4  ; Condition to end if NOT: (S0 > S5) or (i > 0)
+    8025C204:    BNE        S0, S5, 0x8025C1C4  ; Loop until S0 == S5. OR: for as long as (S0 > S5) / (i > 0)
     8025C208:    XOR        S4, S4, V0          ; S4 = S4 ^ V0;
 ```
 ## After Second Loop
