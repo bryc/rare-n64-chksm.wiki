@@ -1,32 +1,19 @@
-
-
-**A quick test for debuggers:**
+##**A quick test for debuggers:**
 
 Set breakpoint on:
 `8025C160`: This seems to fire immediately before each individual calculation occurs.
 
-
 ***
-
 
 **Environment:** With the EEPROM already initialized (without starting a file), we can catch an instance where the algorithm attempts to validate the stored checksum `32C9A1E6` in the EEPROM.
 
 **Set breakpoint on:**
 `8033C040`: `V1` will contain `32C9A1E6`
-
-**Project64d**
-
+###**Project64d**
 ![](http://i.imgur.com/kLZpL5Q.png)
-
-**Nemu64**
-
+###**Nemu64**
 ![](http://i.imgur.com/WaqTFOY.png)
-
-_Note: T8 loads the current byte_
-
-
 #Memory addresses (Algo read write) [Sep 1 2014]
-
 Start and ending memory addresses accessed by the algorithm
 ```
 0x803FFF00 - 0x803FFF78 - 120 B   # 1  first area accessed on boot
@@ -66,6 +53,17 @@ Technically both of these come together to form 8F809F47 3108B3C1. But I have fo
 
 ```asm
 8025C148 SW    T7, 0x004C (SP)   ; save 3108B3C1 to T7
-
+```
+```
 31080000
 3108B3C1
+```
+###Other shit:
+```asm
+8033C050: XOR T8, T6, T7
+8033C054: BEQ V1, T8, 0x8033C068 ; (V1 == T8) basically checking if the calculated checksum equals the stored one!
+```
+###Others code locations:
+`8025C20C`, `8025C1B0`
+
+
