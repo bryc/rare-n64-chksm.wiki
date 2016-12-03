@@ -2,6 +2,13 @@
 
 **A quick test for debuggers:**
 
+Set breakpoint on:
+`8025C160`: This seems to fire immediately before each individual calculation occurs.
+
+
+***
+
+
 **Environment:** With the EEPROM already initialized (without starting a file), we can catch an instance where the algorithm attempts to validate the stored checksum `32C9A1E6` in the EEPROM.
 
 **Set breakpoint on:**
