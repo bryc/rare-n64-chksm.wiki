@@ -44,9 +44,14 @@
     8025C1A8:    XOR        S3, S3, V0          ; S3 = S3 ^ V0;
 ```
 ## Between First and Second Loop
-TODO: Include additional code here that occurs after BNE... e.g, how is S0 and S5 updated for the second loop? How about the RA (return address)?
+Update `S0` and `S5` for 2nd loop. continue on to the 2nd loop.
 ```asm
-    00000000:    NULL
+    8025C1AC:    LW         A3, 0x0058 (SP)     ; load start address? SP + 0x58
+    8025C1B0:    ADDIU      S0, S5, 0xFFFF      ; S0 = S5 - 1  (start address = stop address minus 1)
+    8025C1B4:    SLTU       AT, S0, A3
+    8025C1B8:    BNEZ       AT, 0x8025C20C      ; branch where?
+    8025C1BC:    ADDIU      S2, SP, 0x0048      ; S2 = SP + 0x48 (would already be the same as S2? S2 = S2)
+    8025C1C0:    ADDIU      S5, A3, 0xFFFF      ; S5 = A3 - 1 (stop address = start address minus 1)    
 ```
 ## Second Loop
 `8025C1C4:` Load Byte at Address: `S0` (Second)
