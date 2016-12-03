@@ -97,6 +97,7 @@ Update `S0` and `S5` for 2nd loop. continue on to the 2nd loop.
     8025C204:    BNE        S0, S5, 0x8025C1C4  ; Loop until S0 == S5. OR: for as long as (S0 > S5) / (i > 0)
     8025C208:    XOR        S4, S4, V0          ; S4 = S4 ^ V0;
 ```
+`S3` and `S4` should contain the component checksums.
 ## After Second Loop
 TODO: Continue past BNE and see how far along the algorithm 'verifies' the stored checksum at `V1`?
 ```asm
