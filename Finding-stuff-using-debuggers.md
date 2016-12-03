@@ -61,7 +61,7 @@ The initial checksum value is hardcoded and loaded like so:
 8025C124 ORI     T6, T6, 0x9F47   
 ```
 
-Technically both of these come together to form 8F809F47 3108B3C1. But I have found that 3108B3C1 is the only part being used.
+Technically both of these come together to form 8F809F47 3108B3C1. But I have found that `00000001 3108B3C1` is the only part being used. Notice the single bit taken on the 64-bit side. 64-bit bitwise arithmetic must be used.
 
 
 ```asm
