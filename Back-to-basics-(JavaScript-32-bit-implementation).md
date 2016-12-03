@@ -35,3 +35,7 @@ The simple JS code below calculates this checksum without a loop, and with only 
     // Display result
     console.log( (CHECKSUM >>> 0).toString(16).toUpperCase()  );
 ```
+
+Because the arithmetic here is 32-bit and not 64-bit there are some issues that result in an incorrect checksum. 
+
+*** Explain further here ***
