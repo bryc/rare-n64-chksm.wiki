@@ -174,6 +174,27 @@ glabel func0f12906c
     jr  $ra
     addiu   $sp,$sp,0x58
 
+; mixing function
+glabel func0f12906c
+    ld  $a3,0x0($a0)
+    dsll32  $a2,$a3,0x1f
+    dsll    $a1,$a3,0x1f
+    dsrl    $a2,$a2,0x1f
+    dsrl32  $a1,$a1,0x0
+    dsll32  $a3,$a3,0xc
+    or  $a2,$a2,$a1
+    dsrl32  $a3,$a3,0x0
+    xor $a2,$a2,$a3
+    dsrl    $a3,$a2,0x14
+    andi    $a3,$a3,0xfff
+    xor $a3,$a3,$a2
+    dsll32  $v0,$a3,0x0
+    sd  $a3,0x0($a0)
+    jr  $ra
+    dsra32  $v0,$v0,0x0
+    sll $zero,$zero,0x0
+
+
 
 ; the hell is this?
 glabel func0f1291b0
