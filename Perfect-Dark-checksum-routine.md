@@ -175,7 +175,7 @@ glabel func0f12906c
     addiu   $sp,$sp,0x58
 
 
-; this is the mixing function
+; the hell is this?
 glabel func0f1291b0
     lui $a0,0x8008
     ld  $a0,-0x1c40($a0)
@@ -196,7 +196,7 @@ glabel func0f1291b0
     jr  $ra
     dsra32  $v0,$v0,0x0
 
-; is this not used?
+; the hell is this too?
 glabel func0f1291f8
     daddiu  $a0,$a0,0x1
     lui $at,0x8008
