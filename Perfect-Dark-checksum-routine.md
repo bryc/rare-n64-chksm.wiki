@@ -175,7 +175,7 @@ glabel func0f12906c
     addiu   $sp,$sp,0x58
 
 ; mixing function
-glabel func0f12906c
+glabel func00012e1c
     ld  $a3,0x0($a0)
     dsll32  $a2,$a3,0x1f
     dsll    $a1,$a3,0x1f
