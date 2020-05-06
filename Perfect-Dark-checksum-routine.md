@@ -1,0 +1,176 @@
+```asm
+glabel func0f128f30
+    addiu   $sp,$sp,-88
+    lui $t6,0x8f80
+    lui $t7,0x3108
+    sw  $s5,0x28($sp)
+    sw  $s4,0x24($sp)
+    sw  $s3,0x20($sp)
+    sw  $s1,0x18($sp)
+    sw  $s0,0x14($sp)
+    ori $t7,$t7,0xb3c1
+    ori $t6,$t6,0x9f47
+    sltu    $at,$a0,$a1
+    or  $s5,$a1,$zero
+    sw  $ra,0x2c($sp)
+    sw  $s2,0x1c($sp)
+    sw  $a2,0x60($sp)
+    or  $a3,$a0,$zero
+    or  $s1,$zero,$zero
+    sw  $t6,0x48($sp)
+    sw  $t7,0x4c($sp)
+    or  $s3,$zero,$zero
+    or  $s4,$zero,$zero
+    beqz    $at,.L0f128fe0
+    or  $s0,$a0,$zero
+    sw  $a0,0x58($sp)
+    addiu   $s2,$sp,0x48
+.L0f128f94:
+    lbu $t8,0x0($s0)
+    lw  $t5,0x4c($sp)
+    andi    $t9,$s1,0xf
+    sllv    $t0,$t8,$t9
+    lw  $t4,0x48($sp)
+    addu    $t7,$t0,$t5
+    sra $t2,$t0,0x1f
+    sltu    $at,$t7,$t5
+    addu    $t6,$at,$t2
+    addu    $t6,$t6,$t4
+    sw  $t6,0x48($sp)
+    sw  $t7,0x4c($sp)
+    jal func00012e1c
+    or  $a0,$s2,$zero
+    addiu   $s0,$s0,0x1
+    addiu   $s1,$s1,0x7
+    bne $s0,$s5,.L0f128f94
+    xor $s3,$s3,$v0
+    lw  $a3,0x58($sp)
+.L0f128fe0:
+    addiu   $s0,$s5,-1
+    sltu    $at,$s0,$a3
+    bnez    $at,.L0f12903c
+    addiu   $s2,$sp,0x48
+    addiu   $s5,$a3,-1
+.L0f128ff4:
+    lbu $t1,0x0($s0)
+    lw  $t3,0x4c($sp)
+    andi    $t8,$s1,0xf
+    sllv    $t9,$t1,$t8
+    lw  $t2,0x48($sp)
+    addu    $t5,$t9,$t3
+    sra $t0,$t9,0x1f
+    sltu    $at,$t5,$t3
+    addu    $t4,$at,$t0
+    addu    $t4,$t4,$t2
+    sw  $t4,0x48($sp)
+    sw  $t5,0x4c($sp)
+    jal func00012e1c
+    or  $a0,$s2,$zero
+    addiu   $s0,$s0,-1
+    addiu   $s1,$s1,0x3
+    bne $s0,$s5,.L0f128ff4
+    xor $s4,$s4,$v0
+.L0f12903c:
+    lw  $t6,0x60($sp)
+    sw  $s3,0x0($t6)
+    sw  $s4,0x4($t6)
+    lw  $ra,0x2c($sp)
+    lw  $s5,0x28($sp)
+    lw  $s4,0x24($sp)
+    lw  $s3,0x20($sp)
+    lw  $s2,0x1c($sp)
+    lw  $s1,0x18($sp)
+    lw  $s0,0x14($sp)
+    jr  $ra
+    addiu   $sp,$sp,0x58
+
+
+; second copy
+
+glabel func0f12906c
+    addiu   $sp,$sp,-88
+    lui $t6,0x8f80
+    lui $t7,0x3108
+    sw  $s5,0x28($sp)
+    sw  $s4,0x24($sp)
+    sw  $s3,0x20($sp)
+    sw  $s1,0x18($sp)
+    sw  $s0,0x14($sp)
+    ori $t7,$t7,0xb3c1
+    ori $t6,$t6,0x9f47
+    sltu    $at,$a0,$a1
+    or  $s5,$a1,$zero
+    sw  $ra,0x2c($sp)
+    sw  $s2,0x1c($sp)
+    sw  $a2,0x60($sp)
+    or  $a3,$a0,$zero
+    or  $s1,$zero,$zero
+    sw  $t6,0x48($sp)
+    sw  $t7,0x4c($sp)
+    or  $s3,$zero,$zero
+    or  $s4,$zero,$zero
+    beqz    $at,.L0f12911c
+    or  $s0,$a0,$zero
+    sw  $a0,0x58($sp)
+    addiu   $s2,$sp,0x48
+.L0f1290d0:
+    lbu $t8,0x0($s0)
+    lw  $t5,0x4c($sp)
+    andi    $t9,$s1,0xf
+    sllv    $t0,$t8,$t9
+    lw  $t4,0x48($sp)
+    addu    $t7,$t0,$t5
+    sra $t2,$t0,0x1f
+    sltu    $at,$t7,$t5
+    addu    $t6,$at,$t2
+    addu    $t6,$t6,$t4
+    sw  $t6,0x48($sp)
+    sw  $t7,0x4c($sp)
+    jal func00012e1c
+    or  $a0,$s2,$zero
+    addiu   $s0,$s0,0x1
+    addiu   $s1,$s1,0x7
+    bne $s0,$s5,.L0f1290d0
+    xor $s3,$s3,$v0
+    lw  $a3,0x58($sp)
+.L0f12911c:
+    addiu   $s0,$s5,-1
+    sltu    $at,$s0,$a3
+    bnez    $at,.L0f129178
+    addiu   $s2,$sp,0x48
+    addiu   $s5,$a3,-1
+.L0f129130:
+    lbu $t1,0x0($s0)
+    lw  $t3,0x4c($sp)
+    andi    $t8,$s1,0xf
+    sllv    $t9,$t1,$t8
+    lw  $t2,0x48($sp)
+    addu    $t5,$t9,$t3
+    sra $t0,$t9,0x1f
+    sltu    $at,$t5,$t3
+    addu    $t4,$at,$t0
+    addu    $t4,$t4,$t2
+    sw  $t4,0x48($sp)
+    sw  $t5,0x4c($sp)
+    jal func00012e1c
+    or  $a0,$s2,$zero
+    addiu   $s0,$s0,-1
+    addiu   $s1,$s1,0x3
+    bne $s0,$s5,.L0f129130
+    xor $s4,$s4,$v0
+.L0f129178:
+    lw  $t7,0x60($sp)  ; diff.
+    or  $t6,$s3,$zero  ; diff.
+    or  $t8,$s4,$zero  ; diff.
+    sh  $t6,0x0($t7)   ; these are the only diffs.
+    sh  $t8,0x2($t7)   ; the previous copy is closer to goldeneye.
+    lw  $ra,0x2c($sp)
+    lw  $s5,0x28($sp)
+    lw  $s4,0x24($sp)
+    lw  $s3,0x20($sp)
+    lw  $s2,0x1c($sp)
+    lw  $s1,0x18($sp)
+    lw  $s0,0x14($sp)
+    jr  $ra
+    addiu   $sp,$sp,0x58
+```
