@@ -173,4 +173,35 @@ glabel func0f12906c
     lw  $s0,0x14($sp)
     jr  $ra
     addiu   $sp,$sp,0x58
+
+
+; this is the mixing function
+glabel func0f1291b0
+    lui $a0,0x8008
+    ld  $a0,-0x1c40($a0)
+    lui $at,0x8008
+    dsll32  $a2,$a0,0x1f
+    dsll    $a1,$a0,0x1f
+    dsrl    $a2,$a2,0x1f
+    dsrl32  $a1,$a1,0x0
+    dsll32  $a0,$a0,0xc
+    or  $a2,$a2,$a1
+    dsrl32  $a0,$a0,0x0
+    xor $a2,$a2,$a0
+    dsrl    $a0,$a2,0x14
+    andi    $a0,$a0,0xfff
+    xor $a0,$a0,$a2
+    dsll32  $v0,$a0,0x0
+    sd  $a0,-0x1c40($at)
+    jr  $ra
+    dsra32  $v0,$v0,0x0
+
+; is this not used?
+glabel func0f1291f8
+    daddiu  $a0,$a0,0x1
+    lui $at,0x8008
+    sd  $a0,-0x1c40($at)
+    jr  $ra
+    addiu   $a0,$zero,0x0
+    sll $zero,$zero,0x0
 ```
