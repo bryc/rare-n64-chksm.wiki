@@ -161,7 +161,7 @@ glabel func0f12906c
 .L0f129178:
     lw  $t7,0x60($sp)  ; diff.
     or  $t6,$s3,$zero  ; diff.
-    or  $t8,$s4,$zero  ; diff.
+    or  $t8,$s4,$zero  ; diff. ORs S3 and S4 - final checksum.
     sh  $t6,0x0($t7)   ; these are the only diffs.
     sh  $t8,0x2($t7)   ; the previous copy is closer to goldeneye.
     lw  $ra,0x2c($sp)
