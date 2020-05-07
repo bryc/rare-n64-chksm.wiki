@@ -1,4 +1,8 @@
 ```asm
+; This first routine is 100% functionally equivalent to Goldeneye 007
+; and Banjo-Kazooie for that matter. It is the core checksum code only.
+; I am not certain it is used in the EEPROM or MPK.
+
 glabel func0f128f30
     addiu   $sp,$sp,-88
     lui $t6,0x8f80
@@ -84,8 +88,9 @@ glabel func0f128f30
     jr  $ra
     addiu   $sp,$sp,0x58
 
-
-; second copy
+; This is an almost identical copy of the above routine.
+; It's only difference is in the final step, where it seems to
+; something with T6 and T8 in regards to S3 and S4.
 
 glabel func0f12906c
     addiu   $sp,$sp,-88
@@ -161,7 +166,7 @@ glabel func0f12906c
 .L0f129178:
     lw  $t7,0x60($sp)  ; diff.
     or  $t6,$s3,$zero  ; diff.
-    or  $t8,$s4,$zero  ; diff. ORs S3 and S4 - final checksum.
+    or  $t8,$s4,$zero  ; diff. ORs S3 and S4 - final checksum here?
     sh  $t6,0x0($t7)   ; these are the only diffs.
     sh  $t8,0x2($t7)   ; the previous copy is closer to goldeneye.
     lw  $ra,0x2c($sp)
@@ -174,7 +179,9 @@ glabel func0f12906c
     jr  $ra
     addiu   $sp,$sp,0x58
 
-; mixing function
+; This is the mixing function. It is shared between both above copies.
+; It functionally equivalent to both Goldeneye 007 and Banjo-Kazooie.
+
 glabel func00012e1c
     ld  $a3,0x0($a0)
     dsll32  $a2,$a3,0x1f
