@@ -6,9 +6,20 @@ Consider the two examples:
          A             B                   C
 #1 [8F A3 F7 05] [FA 09 20 D9] [08 05 B0 70 5D 51 20 1E]
 #2 [6E A4 DE F3] [FA 09 20 D9] [08 05 B0 70 D5 D0 A0 1E]
+#3 [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
+#4 [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
 ```
 A is the checksum of C, which I can calculate correctly. B is the checksum of other data that is not shown here.
-I had some suspicions that B used some data from C to calculate it, particularly the last two bytes `A0 1E`. But this suggests otherwise.
+I had some suspicions that B used some data from C to calculate it, particularly the last two bytes `A0 1E`. But this seems to suggest otherwise.
+
+A converse example:
+```
+         A             B                   C
+#1 [C0 8B FA AB] [C9 C6 6A 53] [40 0A 00 B0 D5 D2 40 16]
+#2 [C0 8B FA AB] [9C AA AD 79] [40 0A 00 B0 D5 D2 40 16]
+```
+If the resultant data for B is changed, it does not affect A.
+
 
 #### 2. Nothing additional is _added_ to checksum B.
 
@@ -34,7 +45,8 @@ However, it is clear that both checksums utilize the same checksum routine. But 
 
 #### 3. Forcing particular values
 
-TBD
+Since we can force a value to 0, we can also force it to 1. The code for that is `8034908C: 35EF0001`.
+In my algorithm simulator, this gives the algorithm enough data to shift around and accumulate in the mixing step.
 
 
 # Checksum routine
