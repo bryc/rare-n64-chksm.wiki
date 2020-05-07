@@ -1,3 +1,6 @@
+Quick note: This game appears to optimize `or $1,$2,$3` ($1=$2|0) to `move $1,$2` ($1=$2). 
+
+
 ```asm
 glabel sub_GAME_7F09B600
     addiu $sp, $sp, -0x58
