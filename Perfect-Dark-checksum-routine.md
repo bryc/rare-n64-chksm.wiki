@@ -77,7 +77,7 @@ glabel func0f128f30
 .L0f12903c:
     lw  $t6,0x60($sp)
     sw  $s3,0x0($t6)
-    sw  $s4,0x4($t6)
+    sw  $s4,0x4($t6) ; t6 is final sum (u32 x 2)?
     lw  $ra,0x2c($sp)
     lw  $s5,0x28($sp)
     lw  $s4,0x24($sp)
