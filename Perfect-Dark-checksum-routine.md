@@ -17,11 +17,25 @@ I modified the checksum routine to reliably only return 0, by hardcoding the ini
 ```
       A             B                   C
 [00 00 00 00] [00 00 00 00] [08 05 B0 70 D5 D0 A0 26]
+
+Here is the RAM patch for reference:
+
+80349070: 3C0E0000 (LUI 8F80)
+80349074: 3C0F0000 (LUI 3108)
+8034908C: 35EF0000 (ORI B3C1)
+80349090: 35CE0000 (ORI 9F47)
+803490D0: 3C180000 (LBU -> LUI)
+80349130: 3C090000 (LBU -> LUI)
 ```
 
 This is significant because there was a possibility that some value was being added or OR'd to B. This shows that assumption to be false.
 
 However, it is clear that both checksums utilize the same checksum routine. But there seems to be some additional transformative steps applied to B.
+
+#### 3. Forcing particular values
+
+TBD
+
 
 # Checksum routine
 
