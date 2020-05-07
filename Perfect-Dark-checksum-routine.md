@@ -181,6 +181,7 @@ glabel func0f12906c
 
 ; This is the mixing function. It is shared between both above copies.
 ; It functionally equivalent to both Goldeneye 007 and Banjo-Kazooie.
+; Note: This came from a different C file and merged here.
 
 glabel func00012e1c
     ld  $a3,0x0($a0)
@@ -201,7 +202,7 @@ glabel func00012e1c
     dsra32  $v0,$v0,0x0
     sll $zero,$zero,0x0
 
-
+; This is other stuff that was on the original C file, that I am unsure of.
 
 ; the hell is this?
 glabel func0f1291b0
