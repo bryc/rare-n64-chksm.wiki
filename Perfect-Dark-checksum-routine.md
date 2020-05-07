@@ -4,10 +4,10 @@
 Consider the two examples:
 ```
          A             B                   C
-#1 [8F A3 F7 05] [FA 09 20 D9] [08 05 B0 70 5D 51 20 1E]
-#2 [6E A4 DE F3] [FA 09 20 D9] [08 05 B0 70 D5 D0 A0 1E]
-#3 [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
-#4 [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
+#1A [8F A3 F7 05] [FA 09 20 D9] [08 05 B0 70 5D 51 20 1E]
+#2A [6E A4 DE F3] [FA 09 20 D9] [08 05 B0 70 D5 D0 A0 1E]
+#1B [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
+#2B [C0 DB 0E A9] [8A DF 37 BF] [40 0A 00 B0 D5 D2 40 66]
 ```
 A is the checksum of C, which I can calculate correctly. B is the checksum of other data that is not shown here.
 I had some suspicions that B used some data from C to calculate it, particularly the last two bytes `A0 1E`. But this seems to suggest otherwise.
