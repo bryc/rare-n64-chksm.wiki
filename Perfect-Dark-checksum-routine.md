@@ -164,11 +164,11 @@ glabel func0f12906c
     bne $s0,$s5,.L0f129130
     xor $s4,$s4,$v0
 .L0f129178:
-    lw  $t7,0x60($sp)  ; diff.
-    or  $t6,$s3,$zero  ; diff.
-    or  $t8,$s4,$zero  ; diff. ORs S3 and S4 - final checksum here?
-    sh  $t6,0x0($t7)   ; these are the only diffs.
-    sh  $t8,0x2($t7)   ; the previous copy is closer to goldeneye.
+    lw  $t7,0x60($sp)  ;dif|
+    or  $t6,$s3,$zero  ;dif|
+    or  $t8,$s4,$zero  ;dif| t7 is the final sum?
+    sh  $t6,0x0($t7)   ;dif| Store_HalfWord - (u16)(t7 + offset) = t6
+    sh  $t8,0x2($t7)   ;dif| Store_HalfWord - (u16)(t7 + offset) = t8
     lw  $ra,0x2c($sp)
     lw  $s5,0x28($sp)
     lw  $s4,0x24($sp)
