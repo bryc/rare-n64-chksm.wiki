@@ -1,3 +1,30 @@
+# Notes
+
+#### 1. I have some confidence that the two checksums are independent of each other.
+Consider the two examples:
+```
+         A             B                   C
+#1 [8F A3 F7 05] [FA 09 20 D9] [08 05 B0 70 5D 51 20 1E]
+#2 [6E A4 DE F3] [FA 09 20 D9] [08 05 B0 70 D5 D0 A0 1E]
+```
+A is the checksum of C, which I can calculate correctly. B is the checksum of other data that is not shown here.
+I had some suspicions that B used some data from C to calculate it, particularly the last two bytes `A0 1E`. But this suggests otherwise.
+
+#### 2. Nothing additional is added to checksum B.
+
+I modified the checksum routine to reliably only return 0, by hardcoding the initial value and the bytes which are loaded. This effectively disabled the checksum by forcing all checksums to be 0.
+
+```
+      A             B                   C
+[00 00 00 00] [00 00 00 00] [08 05 B0 70 D5 D0 A0 26]
+```
+
+This is significant because there was a possibility that some value was being added or OR'd to B. This shows that assumption to be false.
+
+However, it is clear that both checksums utilize the same checksum routine. But there seems to be some additional transformative steps applied to B.
+
+# Checksum routine
+
 ```asm
 ; This first routine is 100% functionally equivalent to Goldeneye 007
 ; and Banjo-Kazooie for that matter. It is the core checksum code only.
