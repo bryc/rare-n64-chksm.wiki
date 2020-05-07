@@ -10,7 +10,7 @@ Consider the two examples:
 A is the checksum of C, which I can calculate correctly. B is the checksum of other data that is not shown here.
 I had some suspicions that B used some data from C to calculate it, particularly the last two bytes `A0 1E`. But this suggests otherwise.
 
-#### 2. Nothing additional is added to checksum B.
+#### 2. Nothing additional is _added_ to checksum B.
 
 I modified the checksum routine to reliably only return 0, by hardcoding the initial value and the bytes which are loaded. This effectively disabled the checksum by forcing all checksums to be 0.
 
