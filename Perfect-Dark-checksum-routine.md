@@ -46,8 +46,10 @@ However, it is clear that both checksums utilize the same checksum routine. But 
 #### 3. Forcing particular values
 
 Since we can force a value to 0, we can also force it to 1. The code for that is `8034908C: 35EF0001`.
-In my algorithm simulator, this gives the algorithm enough data to shift around and accumulate in the mixing step.
 
+In my algorithm simulator, this gives the algorithm enough data to shift around and accumulate in the mixing step, which is a bit of a problem, since we want a little interference as possible.
+
+When I NOP'd the JAL to the mixing step, it presented us with a problem - a contradiction to my #1 rule. It seemed that some data from C was bleeding into B. This can't be correct. Can it?
 
 # Checksum routine
 
