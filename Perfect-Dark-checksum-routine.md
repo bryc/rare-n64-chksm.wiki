@@ -37,6 +37,15 @@ Here is the RAM patch for reference:
 80349090: 35CE0000 (ORI 9F47)
 803490D0: 3C180000 (LBU -> LUI)
 80349130: 3C090000 (LBU -> LUI)
+
+Or a GS code which is seems more useful:
+
+81349072 0000
+81349076 0000
+8134908E 0001
+81349092 0000
+813490D0 3C18
+81349130 3C09
 ```
 
 This is significant because there was a possibility that some value was being added or OR'd to B. This shows that assumption to be false.
