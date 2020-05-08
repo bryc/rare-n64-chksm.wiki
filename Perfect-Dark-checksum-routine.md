@@ -40,34 +40,137 @@ Here is the RAM patch for reference:
 
 Or a GS code which is seems more useful:
 
-81349072 0000
-81349076 0000
-8134908E 0000 ; loworder bits
-81349092 0000
+81349072 0000 ; 4
+81349076 0000 ; 2
+8134908E 0000 ; 1
+81349092 0000 ; 3
 813490D0 3C18
 81349130 3C09
 ```
 
-This is significant because there was a possibility that some value was being added or OR'd to B. This shows that assumption to be false.
+This is significant because there was a possibility that some value was added or OR'd to B. This shows that assumption to be false. Any additional input is reliant on the output from the checksum.
 
 However, it is clear that both checksums utilize the same checksum routine. But there seems to be some additional transformative steps applied to B.
 
-#### 3. Forcing particular values
+#### 3. The unknown checksum possibly relies on state data, even if checksum A is null.
 
-Since we can force a value to 0, we can also force it to 1. The code for that is `8034908C: 35EF0001`.
+Building upon the previous lesson, it is possible to force a value to 1 instead of 0. This gives the algorithm enough input to produce a scrambled output. However, it is possible to disable the scrambling, which is ideal. 
 
-In my algorithm simulator, this gives the algorithm enough data to shift around and accumulate in the mixing step, which is a bit of a problem, since we want a little interference as possible.
-
-When I NOP'd the JAL to the mixing step, it presented us with a problem - a contradiction to my #1 rule. It seemed that some data from C was bleeding into B. This can't be correct. Can it?
-
-It seems to be a bug introduced by doing it that way. By patching a specific part of the jump routine, this side effect doesn't seem to occur. Although it's hard to pull off, since the GS code doesn't want to apply at first boot.
+When I NOP'd the JAL to the mixing step, it presented a problem - a contradiction to my #1 rule. It seemed that some data from C was bleeding into B. This can't be possible, could it? This was likely a bug. By patching a specific part of the jump routine, this side effect doesn't seem to occur. Although it's hard to pull off, since the GS code doesn't want to apply at first boot.
 
 ```
 GS code to disable the bit scrambler output.
 81012E50 0000
 ```
 
-This technique could prove useful since most of the actual randomness is in this code. We can determine the nature of the further transformations.
+Disabling the scrambler could prove useful since most of the actual randomness is there. But that's for later.
+
+By forcing specific initial values, it is almost always 0. However our special checksum has some observable behavior!
+
+```
+4, 2, 1, 3 (order of gs code)
+
+Here are some sample data depending on the starting initial value
+
+0000 0000 0000 0000 - 0000 0000
+0001 0000 0000 0000 - 0000 0000 ; out of range?
+0000 FFFE 0000 0000 - 0000 0000 ; out of range?
+0000 0001 0000 0000 - 0800 0800
+0000 0000 0001 0000 - 8100 8100
+0000 0000 0000 0001 - 1000 1000
+0000 0000 0000 0002 - 2001 2001
+0000 0000 0000 0003 - 3001 3001
+0000 0000 0000 00FF - F07F F07F
+0000 0001 FFFF FFFF - 0FFF 0FFF
+```
+
+These results seem valid, unlike the previous bugged output that borrowed from area C.
+But I'm not sure how useful they are.
+At the very least, it seems to suggest that checksum B relies on the state data in a completely different way than checksum A. Time to see what we can do with this.
+
+Theoretical test 1: Does the unknown algorithm merely rely on the **last value** of the state?
+
+We start with an initial value of 0x01, re-enable the scrambler (but not byteadder), and we
+get the following result:
+```
+[E0 C0 8D A4] [26 10 67 FD] [08 05 B0 70 D5 D0 A0 1E]
+```
+According to my implementation, the last value of the state is:
+
+```
+For input A:
+T6: 00000001
+T7: 85080050
+For input B:
+T6: 00000001
+T7: 656CC650
+```
+
+We would want to use Input B. This translates to:
+
+81349072 0000 ; 4
+81349092 0001 ; 3
+81349076 656C ; 2
+8134908E C650 ; 1
+813490D0 3C18
+81349130 3C09
+81012E50 0000
+
+However, upon testing it, it didn't work.
+```
+What I had:
+[E0 C0 8D A4] [26 10 67 FD] [08 05 B0 70 D5 D0 A0 1E]
+What I was expecting:
+[00 00 00 00] [26 10 67 FD] [08 05 B0 70 D5 D0 A0 1E]
+What I got instead:
+[00 00 00 00] [64 C5 64 C5] [08 05 B0 70 D5 D0 A0 1E]
+[00 00 00 00] [04 00 04 00] [08 05 B0 70 D5 D0 A0 1E] 
+```
+
+This could mean two things:
+1. Checksum B relies on more than just the final state value.
+2. The final state value might have been modified later, by the time it was used.
+   
+Theoretical test #2: How does the unknown checksum react with a 0 state, but with byteadder enabled?
+
+Using the following code re-enables the byteadder, but keeps a null initial state and disables the scrambler.
+```
+81349072 0000
+81349092 0000
+81349076 0000
+8134908E 0000
+81012E50 0000
+```
+Which gives us a result of:
+
+```
+[CB B1 9B BD] [60 55 F3 44] [08 05 B0 70 D5 D0 A0 1E]
+
+Final state:
+T6: 00000000
+T7: 003BE744
+```
+
+This is not necessarily interesting on its own because final state is not empty. But what if we can force the state to 0 throughout?
+
+We get this:
+
+```
+[00 00 8A 8C] [00 00 42 86] [08 05 B0 70 D5 D0 A0 1E]
+
+Final state (theoretical):
+T6: 00000000
+T7: 00000000
+```
+
+This is interesting because according to my implementation of the algorithm, the state would be empty in this case.
+
+So where is 42 86 coming from? One observation is that it's not cloning halfwords like in the previous test.
+
+What we need is a way to force the checksum A to a specific value and see the effect on checksum B.
+
+
+
 
 # Checksum routine
 
