@@ -60,6 +60,15 @@ In my algorithm simulator, this gives the algorithm enough data to shift around 
 
 When I NOP'd the JAL to the mixing step, it presented us with a problem - a contradiction to my #1 rule. It seemed that some data from C was bleeding into B. This can't be correct. Can it?
 
+It seems to be a bug introduced by doing it that way. By patching a specific part of the jump routine, this side effect doesn't seem to occur. Although it's hard to pull off, since the GS code doesn't want to apply at first boot.
+
+```
+GS code to disable the bit scrambler output.
+81012E50 0000
+```
+
+This technique could prove useful since most of the actual randomness is in this code. We can determine the nature of the further transformations.
+
 # Checksum routine
 
 ```asm
