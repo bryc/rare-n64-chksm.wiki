@@ -1,5 +1,7 @@
 This is my own full disassembly of the checksum code, verified on all four games known to use it (BK, BT, GE, PD).
 
+Note a discrepancy regarding `or a,b,c` vs `move a,b`. Apparently they are equivalent, but `move` may not be the correct interpretation. Not sure.
+
 ```asm
 ; mixing_step is the "mixing function". it is exactly the same in each game.
 ; it also seems to be used as a PRNG (for randomness) in some situations.
