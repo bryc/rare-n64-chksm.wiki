@@ -98,9 +98,35 @@ Update `S0` and `S5` for 2nd loop. continue on to the 2nd loop.
     8025C208:    XOR        S4, S4, V0          ; S4 = S4 ^ V0;
 ```
 `S3` and `S4` should contain the component checksums.
+
+
 ## After Second Loop
-TODO: Continue past BNE and see how far along the algorithm 'verifies' the stored checksum at `V1`?
+
+It immediately saves some values to memory:
+```
+checksum_save:
+    lw    t6,96(sp)
+    sw    s3,0(t6) ; goldeneye and banjo-tooie use
+    sw    s4,4(t6) ; s3 and s4 raw as a u64 value
+    lw    ra,44(sp)
+    lw    s5,40(sp)
+    lw    s4,36(sp)
+    lw    s3,32(sp)
+    lw    s2,28(sp)
+    lw    s1,24(sp)
+    lw    s0,20(sp)
+    jr    ra
+    addiu sp,sp,88
+```
+
+Checksum verification occurs in a different area of memory, and also is where the final XOR is located:
+
 ```asm
-    00000000:    NULL
+    8033C040:    SW    V1, 0x0000 (A1)    ; Save stored checksum to V1?
+    8033C044:    LW    T7, 0x0028 (SP)    ; Load S3 to T7?
+    8033C048:    LW    T6, 0x002C (SP)    ; Load S4 to T6?
+    8033C04C:    SW    RA, 0x0014 (SP)    ; Save return address?
+    8033C050:    XOR   T8, T6, T7         ; T8 = T6 ^ T7? XOR T6 and T7.
+    8033C054:    BEQ   V1, T8, 0x8033C068 ; Branch if EQual. If V1===T8, go here.
 ```
 
