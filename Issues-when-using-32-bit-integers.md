@@ -1,3 +1,7 @@
+TODO: Create a native JS port with minimalistic 64-bit operation emulation. Then this page can be deleted as obsolete.
+
+****
+
 **Edit:** I was able to run these algorithms in parallel against random data, searching for mismatches. Fed the data into the actual game and determined that **Version #1** is correct. The `AND` should occur after the addition.
 
 **Assume the data:**
