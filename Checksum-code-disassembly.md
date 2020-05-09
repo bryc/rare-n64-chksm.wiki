@@ -119,10 +119,10 @@ checksum_save:
     addiu sp,sp,88
 
 ; all four games use this exact code.
-; banjo-kazooie xors s3 and s4 together, at an unknown later point.
+; banjo-kazooie xors s3 and s4 together, at a later point.
 
 ; however perfect dark has a slight difference in checksum_save,
-; which might explain its required post-processing step.
+; which might explain its final value.
 
 checksum_save:
     lw    t7,96(sp) ; <- lw    t6,96(sp)
