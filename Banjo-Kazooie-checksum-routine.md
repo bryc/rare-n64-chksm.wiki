@@ -1,3 +1,8 @@
+_Update: A complete comparison of the disassembly in all 4 games is here: https://github.com/bryc/rare-n64-chksm/wiki/Checksum-code-disassembly. So this old page has repetitive info._
+
+***
+
+
 # Checksum Calculation (Banjo-Kazooie)
 ## First Loop
 `8025C164:` Load Byte at Address: `S0` (First)
